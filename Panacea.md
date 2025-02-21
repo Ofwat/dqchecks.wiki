@@ -246,6 +246,7 @@ Error in Sheet1!A2: #REF!
 ```
 
 ### Notes
+- When openpyxl loads Excel it does NOT evaluate formulas, meaning that if Excel has calculations disabled, and there is a division by 0 in a formula which wasn't evaluated, we will not see it!
 - The function specifically looks for formula errors identified by the data_type of the cell being 'e', which is how openpyxl identifies cells containing errors in formulas.
 - The known Excel error strings used in the function represent the typical errors that Excel can return when a formula has issues, such as division by zero (#DIV/0!), missing references (#REF!), and invalid function names (#NAME?).
 - If no formula errors are found, the function will return a message saying "No formula errors found."
