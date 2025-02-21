@@ -61,3 +61,8 @@ ValueError: Both arguments must be valid openpyxl workbook objects.
 ### Notes:
 - The comparison is case-sensitive, meaning "Sheet1" and "sheet1" will be considered different.
 - The function does not compare the content of the sheets, only the sheet names.
+
+## check_sheet_structure
+
+### Purpose:
+The check_sheet_structure function compares the structure of two openpyxl worksheet objects to determine if they have the same number of rows, columns, and column headers. It validates the type of the inputs, checks if either sheet is empty, compares the number of rows and columns, and ensures that the column headers (both name and order) are the same in both sheets.
