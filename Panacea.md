@@ -189,3 +189,63 @@ Cell Sheet1!A1 has different formulas: 'Sheet1' has '=SUM(B1:B3)', 'Sheet2' has 
 
 ### Use Case
 This function is useful when comparing two spreadsheets that should contain identical formulas across all cells. It can be used when ensuring that template formulas have been consistently applied in multiple versions of a spreadsheet or when comparing different iterations of the same workbook.
+
+## check_formula_errors
+
+### Purpose
+The check_formula_errors function checks for formula errors in a given openpyxl worksheet. It scans through all cells in the sheet, identifying cells that contain formula errors (e.g., #DIV/0!, #N/A, #REF!, etc.). The function returns a boolean indicating whether there are any formula errors and provides a detailed message listing the affected cells.
+
+### Arguments
+- sheet (openpyxl.worksheet.worksheet.Worksheet): The worksheet to check for formula errors.
+
+### Returns
+- tuple:
+  - bool: True if no formulas resulted in errors, False otherwise.
+  - str: A message listing the cells with formula errors, including the sheet name and cell reference.
+
+### Raises:
+- ValueError: If the input is not a valid openpyxl worksheet object.
+
+### Example Usage
+```python
+from openpyxl import Workbook
+
+# Create a sample workbook with formula errors
+wb = Workbook()
+ws = wb.active
+ws['A1'] = "=1/0"  # Division by zero error
+ws['A2'] = "=SUM('InvalidRange')"  # Invalid range error
+
+# Check for formula errors in the sheet
+are_no_errors, message = check_formula_errors(ws)
+
+print(are_no_errors)  # False
+print(message)
+```
+
+### Example Output
+```bash
+False
+Error in Sheet1!A1: #DIV/0!
+Error in Sheet1!A2: #REF!
+```
+
+### Example Error Handling
+- If the sheet contains a #DIV/0! error in cell A1:
+```bash
+Error in Sheet1!A1: #DIV/0!
+```
+
+- If the sheet contains a #REF! error in cell A2:
+```bash
+Error in Sheet1!A2: #REF!
+```
+
+### Notes
+- The function specifically looks for formula errors identified by the data_type of the cell being 'e', which is how openpyxl identifies cells containing errors in formulas.
+- The known Excel error strings used in the function represent the typical errors that Excel can return when a formula has issues, such as division by zero (#DIV/0!), missing references (#REF!), and invalid function names (#NAME?).
+- If no formula errors are found, the function will return a message saying "No formula errors found."
+- The error messages provide the exact cell reference and error type, which can be helpful for debugging or reviewing the worksheet.
+
+### Use Case
+This function is useful for validating that a worksheet does not contain any formula errors. It can be used in automated checks or tests to ensure that calculations and references in the sheet are correct and that there are no broken formulas before processing or reporting results.
