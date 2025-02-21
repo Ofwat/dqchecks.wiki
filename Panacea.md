@@ -24,6 +24,7 @@ The `validate_tabs_between_spreadsheets` function compares the sheet names betwe
 ### Example usage
 ```python
 from openpyxl import Workbook
+from dqchecks.panacea import validate_tabs_between_spreadsheets
 
 # Creating two sample workbooks
 wb1 = Workbook()
@@ -83,6 +84,7 @@ The check_sheet_structure function compares the structure of two openpyxl worksh
 ### Example usage
 ```python
 from openpyxl import Workbook
+from dqchecks.panacea import check_sheet_structure
 
 # Creating two sample worksheets
 wb1 = Workbook()
@@ -142,6 +144,7 @@ The compare_formulas function compares the formulas between two openpyxl workshe
 ### Example usage
 ```python
 from openpyxl import Workbook
+from dqchecks.panacea import compare_formulas
 
 # Create two sample workbooks
 wb1 = Workbook()
@@ -209,6 +212,7 @@ The check_formula_errors function checks for formula errors in a given openpyxl 
 ### Example Usage
 ```python
 from openpyxl import Workbook
+from dqchecks.panacea import check_formula_errors
 
 # Create a sample workbook with formula errors
 wb = Workbook()
