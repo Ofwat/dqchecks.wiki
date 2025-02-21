@@ -66,7 +66,7 @@ ValueError: Both arguments must be valid openpyxl workbook objects.
 ## check_sheet_structure
 
 ### Purpose
-The check_sheet_structure function compares the structure of two openpyxl worksheet objects to determine if they have the same number of rows, columns, and column headers. It validates the type of the inputs, checks if either sheet is empty, compares the number of rows and columns, and ensures that the column headers (both name and order) are the same in both sheets.
+The `check_sheet_structure` function compares the structure of two openpyxl worksheet objects to determine if they have the same number of rows, columns, and column headers. It validates the type of the inputs, checks if either sheet is empty, compares the number of rows and columns, and ensures that the column headers (both name and order) are the same in both sheets.
 
 ### Arguments
 - sheet1 (openpyxl.worksheet.worksheet.Worksheet): The first openpyxl worksheet object to compare.
@@ -127,7 +127,7 @@ This function is useful when comparing the structure of two worksheets to ensure
 
 ## compare_formulas
 ### Purpose
-The compare_formulas function compares the formulas between two openpyxl worksheet objects. It ensures that both sheets have the same dimensions and compares the formulas in each corresponding cell. The function provides detailed information on any differences in formulas between the two sheets.
+The `compare_formulas` function compares the formulas between two openpyxl worksheet objects. It ensures that both sheets have the same dimensions and compares the formulas in each corresponding cell. The function provides detailed information on any differences in formulas between the two sheets.
 
 ### Arguments
 - sheet1 (openpyxl.worksheet.worksheet.Worksheet): The first worksheet to compare.
@@ -196,7 +196,7 @@ This function is useful when comparing two spreadsheets that should contain iden
 ## check_formula_errors
 
 ### Purpose
-The check_formula_errors function checks for formula errors in a given openpyxl worksheet. It scans through all cells in the sheet, identifying cells that contain formula errors (e.g., #DIV/0!, #N/A, #REF!, etc.). The function returns a boolean indicating whether there are any formula errors and provides a detailed message listing the affected cells.
+The `check_formula_errors` function checks for formula errors in a given openpyxl worksheet. It scans through all cells in the sheet, identifying cells that contain formula errors (e.g., #DIV/0!, #N/A, #REF!, etc.). The function returns a boolean indicating whether there are any formula errors and provides a detailed message listing the affected cells.
 
 ### Arguments
 - sheet (openpyxl.worksheet.worksheet.Worksheet): The worksheet to check for formula errors.
