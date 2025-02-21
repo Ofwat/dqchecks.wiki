@@ -220,6 +220,11 @@ ws = wb.active
 ws['A1'] = "=1/0"  # Division by zero error
 ws['A2'] = "=SUM('InvalidRange')"  # Invalid range error
 
+# "Manually" evaluate errors.. This won't be needed if
+# your spreadsheet has calculations enabled
+ws['A1'].value = '#DIV/0!'
+ws['A2'].value = '#REF!'
+
 # Check for formula errors in the sheet
 are_no_errors, message = check_formula_errors(ws)
 
