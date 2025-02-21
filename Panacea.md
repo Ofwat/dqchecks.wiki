@@ -1,0 +1,63 @@
+# About
+Code to do initial checks on the supplied spreadsheet
+
+# Functions
+
+## validate_tabs_between_spreadsheets
+### Purpose
+The `validate_tabs_between_spreadsheets` function compares the sheet names between two openpyxl workbook objects to check if they are identical, ignoring the order of the sheets. If there are any missing sheets in either workbook, the function will return a detailed message indicating which sheets are missing from each workbook.
+
+### Arguments:
+- spreadsheet1 (openpyxl.workbook.workbook.Workbook): The first openpyxl workbook object to compare.
+- spreadsheet2 (openpyxl.workbook.workbook.Workbook): The second openpyxl workbook object to compare.
+
+### Returns:
+- tuple:
+  - bool: True if both workbooks have the same sheet names (ignoring order), False otherwise.
+  - str: A message providing details about missing sheets (if any). The message will indicate which workbook is missing which sheets.
+
+### Raises:
+- ValueError: If either argument is not a valid openpyxl workbook object.
+- InvalidFileException: If there is an issue with loading the workbook.
+- Exception: For any unexpected errors during execution
+
+### Example usage:
+```python
+from openpyxl import Workbook
+
+# Creating two sample workbooks
+wb1 = Workbook()
+wb1.create_sheet("Sheet1")
+wb1.create_sheet("Sheet2")
+
+wb2 = Workbook()
+wb2.create_sheet("Sheet1")
+wb2.create_sheet("Sheet3")
+
+# Compare sheets between the two workbooks
+are_tabs_same, message = validate_tabs_between_spreadsheets(wb1, wb2)
+
+if are_tabs_same:
+    print("Both spreadsheets have the same sheet names.")
+else:
+    print(message)
+```
+
+### Example output:
+```bash
+Spreadsheet 1 is missing the following sheets: Sheet3
+Spreadsheet 2 is missing the following sheets: Sheet2
+```
+
+### Use Case:
+This function is useful for scenarios where you need to ensure that two workbooks contain the same set of sheets before performing further processing. For example, this might be useful in automated checks for consistency across multiple spreadsheets or verifying that all required worksheets are present in a batch of files.
+
+### Example Error Handling:
+If either workbook is not valid
+```bash
+ValueError: Both arguments must be valid openpyxl workbook objects.
+```
+
+### Notes:
+- The comparison is case-sensitive, meaning "Sheet1" and "sheet1" will be considered different.
+- The function does not compare the content of the sheets, only the sheet names.
