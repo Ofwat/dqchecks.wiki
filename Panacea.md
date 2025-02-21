@@ -122,3 +122,70 @@ Columns are different in 'Sheet1' and 'Sheet2' at positions: Column 1: Header1 !
 
 ### Use Case
 This function is useful when comparing the structure of two worksheets to ensure consistency. For example, it can be used when comparing data templates, validating that different spreadsheets with the same format contain identical column headers and row counts.
+
+## compare_formulas
+### Purpose
+The compare_formulas function compares the formulas between two openpyxl worksheet objects. It ensures that both sheets have the same dimensions and compares the formulas in each corresponding cell. The function provides detailed information on any differences in formulas between the two sheets.
+
+### Arguments
+- sheet1 (openpyxl.worksheet.worksheet.Worksheet): The first worksheet to compare.
+- sheet2 (openpyxl.worksheet.worksheet.Worksheet): The second worksheet to compare.
+
+### Returns
+- tuple:
+  - bool: True if all formulas in both sheets are equivalent, False otherwise.
+  - str: A message providing detailed information about which formulas differ, if applicable. This message includes a list of cell names (with sheet names) where the formulas are different.
+
+### Raises
+- ValueError: If either argument is not a valid openpyxl worksheet object.
+
+### Example usage
+```python
+from openpyxl import Workbook
+
+# Create two sample workbooks
+wb1 = Workbook()
+ws1 = wb1.active
+ws1['A1'] = "=SUM(B1:B3)"
+ws1['B1'] = 1
+ws1['B2'] = 2
+ws1['B3'] = 3
+
+wb2 = Workbook()
+ws2 = wb2.active
+ws2['A1'] = "=SUM(B1:B3)"
+ws2['B1'] = 1
+ws2['B2'] = 2
+ws2['B3'] = 3
+
+# Compare the formulas between the two sheets
+are_identical, message = compare_formulas(ws1, ws2)
+
+print(are_identical)  # True
+print(message)  # All formulas are equivalent.
+```
+
+### Example output
+```bash
+True
+All formulas are equivalent.
+```
+
+### Example Error Handling
+- If the sheets have different dimensions (e.g., different number of rows or columns):
+```bash
+Sheets have different dimensions: 'Sheet1' has 5 rows & 5 columns, 'Sheet2' has 5 rows & 4 columns.
+```
+- If the formulas in certain cells are different:
+```bash
+The following cells have different formulas:
+Cell Sheet1!A1 has different formulas: 'Sheet1' has '=SUM(B1:B3)', 'Sheet2' has '=SUM(C1:C3)'.
+```
+
+### Notes
+- The function compares formulas exactly as they are written in the openpyxl worksheet object. It does not evaluate the formulas; it simply compares their text representations.
+- The function is useful when checking for consistency in formulas between two spreadsheets, ensuring that they perform the same calculations and are written the same way.
+- If either of the sheets contains cells with values but no formulas, those cells are skipped in the comparison.
+
+### Use Case
+This function is useful when comparing two spreadsheets that should contain identical formulas across all cells. It can be used when ensuring that template formulas have been consistently applied in multiple versions of a spreadsheet or when comparing different iterations of the same workbook.
